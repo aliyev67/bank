@@ -39,6 +39,11 @@ public class Account {
         balance -= amount;
     }
 
+    void transfer(Account account, double amount) {
+        withdraw(amount);
+        account.deposit(amount);
+    }
+
     @Override
     public String toString() {
         return owner + " : " + balance;

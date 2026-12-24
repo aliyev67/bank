@@ -21,6 +21,12 @@ public class Main {
             System.out.println(e.getMessage());
         }
 
+        try {
+            first.transfer(second, 300);
+        }
+        catch (IllegalArgumentException e){
+            System.out.println(e.getMessage());
+        }
 
         System.out.println(first);
         System.out.println(second);
