@@ -4,6 +4,9 @@ public class Account {
 
     Account (String owner, double balance) {
         this.owner = owner;
+        if (balance < 0) {
+            throw new IllegalArgumentException("Balance cannot be negative");
+        }
         this.balance = balance;
     }
 
@@ -36,6 +39,7 @@ public class Account {
         balance -= amount;
     }
 
+    @Override
     public String toString() {
         return owner + " : " + balance;
     }
