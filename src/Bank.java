@@ -5,7 +5,7 @@ public class Bank {
     private Map<String, Account> accounts = new HashMap<>();
 
     void addAccount(Account account) {
-        if (accounts.containsKey(account.getOwner())) throw new IllegalArgumentException("Account already exists")
+        if (accounts.containsKey(account.getOwner())) throw new IllegalArgumentException("Account already exists");
         accounts.put(account.getOwner(), account);
     }
 

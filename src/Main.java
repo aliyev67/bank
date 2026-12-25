@@ -31,6 +31,12 @@ public class Main {
             System.out.println("Error: " + e.getMessage());
         }
 
+        try {
+            bank.addAccount(new RegularAccount("Islam", 0));
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+
         bank.printAll();
     }
 }
