@@ -1,4 +1,4 @@
-public class Account {
+public abstract class Account {
     private String owner;
     private double balance;
 
@@ -43,6 +43,8 @@ public class Account {
         withdraw(amount);
         account.deposit(amount);
     }
+
+    abstract double getMonthlyFee();
 
     @Override
     public String toString() {

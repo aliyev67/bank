@@ -8,4 +8,9 @@ public class BusinessAccount extends Account{
     void withdraw(double amount) {
         super.withdraw(amount + amount / 100);
     }
+
+    @Override
+    double getMonthlyFee() {
+        return 500;
+    }
 }
