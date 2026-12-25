@@ -23,6 +23,14 @@ public class Main {
             System.out.println("Error: " + e.getMessage());
         }
 
+        bank.transfer("Islam", "Aliya", 100);
+
+        try {
+            bank.transfer("Islam", "Bob", 100);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+
         bank.printAll();
     }
 }

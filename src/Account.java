@@ -14,10 +14,6 @@ public abstract class Account {
         return owner;
     }
 
-    public void setOwner(String owner) {
-        this.owner = owner;
-    }
-
     public double getBalance() {
         return balance;
     }
