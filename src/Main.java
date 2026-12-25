@@ -2,8 +2,6 @@ import java.util.Scanner;
 
 public class Main {
     static void main() {
-        Scanner sc = new Scanner(System.in);
-
         Account first = new Account("Islam", 1500);
         Account second = new Account("Daniyar", 300);
 
@@ -30,6 +28,9 @@ public class Main {
 
         System.out.println(first);
         System.out.println(second);
+
+        SavingAccount savings = new SavingAccount("Aliya", 1000, 10);
+        savings.addInterest();
     }
 }
 
