@@ -31,6 +31,7 @@ public class Main {
 
         SavingAccount savings = new SavingAccount("Aliya", 1000, 10);
         savings.addInterest();
+        System.out.println(savings);
     }
 }
 
