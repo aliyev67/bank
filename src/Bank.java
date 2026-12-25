@@ -1,12 +1,11 @@
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 public class Bank {
     private Map<String, Account> accounts = new HashMap<>();
 
     void addAccount(Account account) {
+        if (accounts.containsKey(account.getOwner())) throw new IllegalArgumentException("Account already exists")
         accounts.put(account.getOwner(), account);
     }
 
@@ -17,8 +16,9 @@ public class Bank {
     }
 
     Account findByOwner(String owner) {
-        if (accounts.get(owner) == null) throw new IllegalArgumentException("Account not found");
-        return accounts.get(owner);
+        Account account = accounts.get(owner);
+        if (account == null) throw new IllegalArgumentException("Account not found");
+        return account;
     }
 
     void transfer(String from, String to, double amount) {
