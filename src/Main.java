@@ -30,8 +30,17 @@ public class Main {
         System.out.println(second);
 
         SavingAccount savings = new SavingAccount("Aliya", 1000, 10);
-        savings.addInterest();
+        try {
+            savings.addInterest();
+        }
+        catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
         System.out.println(savings);
+
+        BusinessAccount business = new BusinessAccount("Company", 100000);
+        business.withdraw(5000);
+        System.out.println(business);
     }
 }
 
