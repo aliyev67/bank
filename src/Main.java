@@ -1,5 +1,6 @@
 public class Main {
     public static void main(String[] args) {
+        Bank bank = new Bank();
         Account islam = new RegularAccount("Islam", 1500);
         Account company = new BusinessAccount("Company", 1000);
         SavingAccount aliya = new SavingAccount("Aliya", 500, 10);
@@ -12,14 +13,16 @@ public class Main {
         sms.send("Transfer completed");
         aliya.addInterest();
 
+        bank.addAccount(islam);
+        bank.addAccount(company);
+        bank.addAccount(aliya);
+
         try {
             islam.transfer(company, 100000);
         } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
         }
 
-        System.out.println(islam + ", fee: " + islam.getMonthlyFee());
-        System.out.println(company + ", fee: " + company.getMonthlyFee());
-        System.out.println(aliya + ", fee: " + aliya.getMonthlyFee());
+        bank.printAll();
     }
 }
