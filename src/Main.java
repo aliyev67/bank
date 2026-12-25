@@ -41,6 +41,14 @@ public class Main {
         BusinessAccount business = new BusinessAccount("Company", 100000);
         business.withdraw(5000);
         System.out.println(business);
+
+        Account a = new BusinessAccount("Company", 1000);
+        Account b = new SavingAccount("Aliya", 500, 10);
+
+        a.transfer(b, 200);
+
+        System.out.println(a);
+        System.out.println(b);
     }
 }
 
